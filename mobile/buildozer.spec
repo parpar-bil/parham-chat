@@ -10,7 +10,7 @@ source.include_exts = py,png,jpg,jpeg,kv,atlas,ttf,otf
 
 version = 1.0.0
 
-requirements = python3,kivy,requests,websocket-client,arabic-reshaper,python-bidi,pillow
+requirements = python3,kivy,requests,websocket-client,arabic-reshaper,python-bidi,pillow,charset-normalizer==2.1.1
 
 orientation = portrait
 fullscreen = 0
@@ -18,9 +18,8 @@ fullscreen = 0
 android.permissions = INTERNET,READ_MEDIA_IMAGES,READ_MEDIA_VIDEO
 
 android.api = 35
-android.minapi = 24
+android.minapi = 23
 android.archs = arm64-v8a
-android.accept_sdk_license = True
 
 [buildozer]
 
