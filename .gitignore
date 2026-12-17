@@ -1,0 +1,17 @@
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.db
+server/data/
+mobile/.buildozer/
+mobile/bin/
+*.bak
+*.backup
+*.pem
+*.key
