@@ -17,9 +17,12 @@ fullscreen = 0
 
 android.permissions = INTERNET,READ_MEDIA_IMAGES,READ_MEDIA_VIDEO
 
-android.api = 35
-android.minapi = 23
+android.api = 36
+android.minapi = 24
+android.ndk = 29
+android.ndk_api = 24
 android.archs = arm64-v8a
+
 android.accept_sdk_license = True
 
 p4a.branch = develop
@@ -28,4 +31,5 @@ p4a.branch = develop
 
 log_level = 2
 warn_on_root = 0
+
 
