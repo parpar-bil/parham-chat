@@ -1,4 +1,5 @@
 
+
 name: Build PARHAM CHAT APK
 
 on:
@@ -16,21 +17,23 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
 
+    env:
+      PYTHONFORANDROID_PREREQUISITES_INSTALL_INTERACTIVE: "0"
+
     steps:
-      - name: Checkout source code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-          cache: pip
+          python-version: "3.11"
 
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
 
       - name: Install Linux dependencies
         run: |
@@ -38,26 +41,23 @@ jobs:
           sudo apt-get install -y \
             git zip unzip \
             build-essential \
-            autoconf automake libtool pkg-config \
-            cmake \
+            autoconf automake autopoint gettext \
+            libtool pkg-config cmake \
             zlib1g-dev \
             libncurses5-dev libncursesw5-dev \
             libffi-dev libssl-dev libltdl-dev
 
-      - name: Install Buildozer and Cython
+      - name: Install Buildozer
         run: |
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install buildozer==1.6.0 Cython==0.29.36
 
       - name: Build Android APK
         working-directory: mobile
-        env:
-          BUILDOZER_WARN_ON_ROOT: "0"
         run: |
-          set -o pipefail
-          yes | buildozer android debug
+          buildozer -v android debug
 
-      - name: Upload APK artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: PARHAM-CHAT-APK
