@@ -1,5 +1,4 @@
 
-
 name: Build PARHAM CHAT APK
 
 on:
@@ -16,9 +15,6 @@ jobs:
     name: Build Android APK
     runs-on: ubuntu-24.04
     timeout-minutes: 120
-
-    env:
-      PYTHONFORANDROID_PREREQUISITES_INSTALL_INTERACTIVE: "0"
 
     steps:
       - name: Checkout repository
@@ -52,10 +48,31 @@ jobs:
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install buildozer==1.6.0 Cython==0.29.36
 
+      - name: Exclude preview Android build tools
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import buildozer.targets.android as android
+
+          path = Path(android.__file__)
+          source = path.read_text(encoding="utf-8")
+
+          old = "build_tools_versions.append(parse(version))"
+          new = (
+              "if not parse(version).is_prerelease:\n"
+              "                    build_tools_versions.append(parse(version))"
+          )
+
+          if old not in source:
+              raise RuntimeError("Buildozer source pattern not found")
+
+          path.write_text(source.replace(old, new, 1), encoding="utf-8")
+          print("Preview build-tools versions excluded.")
+          PY
+
       - name: Build Android APK
         working-directory: mobile
-        run: |
-          buildozer -v android debug
+        run: buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
